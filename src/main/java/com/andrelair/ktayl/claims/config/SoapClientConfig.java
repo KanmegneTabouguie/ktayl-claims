@@ -12,21 +12,21 @@ import org.springframework.ws.client.core.WebServiceTemplate;
 @Profile("soap")
 public class SoapClientConfig {
 
-    @Bean
-    Jaxb2Marshaller globalCoreMarshaller() {
-        Jaxb2Marshaller m = new Jaxb2Marshaller();
-        m.setContextPath("com.andrelair.ktayl.claims.legacy.gen");
-        return m;
-    }
+  @Bean
+  Jaxb2Marshaller globalCoreMarshaller() {
+    Jaxb2Marshaller m = new Jaxb2Marshaller();
+    m.setContextPath("com.andrelair.ktayl.claims.legacy.gen");
+    return m;
+  }
 
-    @Bean
-    WebServiceTemplate globalCoreWsTemplate(
-            Jaxb2Marshaller globalCoreMarshaller,
-            @Value("${globalcore.soap.url:http://localhost:8080/ws}") String uri) {
-        WebServiceTemplate t = new WebServiceTemplate();
-        t.setMarshaller(globalCoreMarshaller);
-        t.setUnmarshaller(globalCoreMarshaller);
-        t.setDefaultUri(uri);
-        return t;
-    }
+  @Bean
+  WebServiceTemplate globalCoreWsTemplate(
+      Jaxb2Marshaller globalCoreMarshaller,
+      @Value("${globalcore.soap.url:http://localhost:8080/ws}") String uri) {
+    WebServiceTemplate t = new WebServiceTemplate();
+    t.setMarshaller(globalCoreMarshaller);
+    t.setUnmarshaller(globalCoreMarshaller);
+    t.setDefaultUri(uri);
+    return t;
+  }
 }

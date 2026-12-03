@@ -3,7 +3,6 @@ package com.andrelair.ktayl.claims.web;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-
 import java.time.LocalDate;
 
 /**
@@ -15,9 +14,8 @@ import java.time.LocalDate;
  * 2026-09-29: a 5000-char claimantName returned 500). description is bounded generously.
  */
 public record FnolRequest(
-        @NotBlank @Size(max = 32) String policyNumber,
-        @NotNull LocalDate lossDate,
-        @NotBlank @Size(max = 48) String peril,
-        @NotBlank @Size(max = 160) String claimantName,
-        @Size(max = 2000) String description
-) {}
+    @NotBlank @Size(max = 32) String policyNumber,
+    @NotNull LocalDate lossDate,
+    @NotBlank @Size(max = 48) String peril,
+    @NotBlank @Size(max = 160) String claimantName,
+    @Size(max = 2000) String description) {}

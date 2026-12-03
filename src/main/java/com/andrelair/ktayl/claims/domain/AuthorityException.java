@@ -5,7 +5,7 @@ package com.andrelair.ktayl.claims.domain;
  * payout). Enforced server-side in the ACL, never trusting the caller.
  */
 public class AuthorityException extends RuntimeException {
-    public AuthorityException(String message) {
-        super(message);
-    }
+  public AuthorityException(String message) {
+    super(message);
+  }
 }

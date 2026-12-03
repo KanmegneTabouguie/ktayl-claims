@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   java:
-    name: Build & test + SBOM (Java 21)
+    name: Lint (Spotless) + build & test + SBOM (Java 21)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - run: mvn -B verify -DskipITs
+      - run: mvn -B verify -DskipITs   # runs Spotless (google-java-format) check, unit tests, package
       - name: Install syft
         uses: anchore/sbom-action/download-syft@v0
       - name: Generate backend SBOM (CycloneDX)
@@ -35,7 +35,7 @@ jobs:
           path: sbom-backend.json
 
   frontend:
-    name: Frontend build + SBOM (Angular)
+    name: Frontend lint + build + SBOM (Angular)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +45,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+        working-directory: frontend
+      - run: npm run lint
         working-directory: frontend
       - run: npm run build
         working-directory: frontend

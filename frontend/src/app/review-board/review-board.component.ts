@@ -154,9 +154,10 @@ export class ReviewBoardComponent {
     });
   }
 
-  private fail(e: any) {
-    const detail = e?.error?.detail || e?.error?.message || e?.message || 'request failed';
+  private fail(e: unknown) {
+    const err = e as { status?: number; error?: { detail?: string; message?: string }; message?: string };
+    const detail = err?.error?.detail || err?.error?.message || err?.message || 'request failed';
     this.ok.set(false);
-    this.msg.set(`Rejected (${e?.status ?? '?'}): ${detail}`);
+    this.msg.set(`Rejected (${err?.status ?? '?'}): ${detail}`);
   }
 }

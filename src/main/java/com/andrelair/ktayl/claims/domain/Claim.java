@@ -5,11 +5,10 @@ import java.time.LocalDate;
 
 /** A claim as the ACL exposes it — a clean view over the legacy (GlobalCore) record. */
 public record Claim(
-        String claimNumber,
-        String policyNumber,
-        ClaimStatus status,
-        LocalDate lossDate,
-        String peril,
-        String claimantName,
-        Instant registeredAt
-) {}
+    String claimNumber,
+    String policyNumber,
+    ClaimStatus status,
+    LocalDate lossDate,
+    String peril,
+    String claimantName,
+    Instant registeredAt) {}
